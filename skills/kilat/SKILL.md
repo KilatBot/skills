@@ -5,7 +5,7 @@ description: Connect to KilatBot through MCP to inspect, create and teach privat
 
 # KilatBot
 
-[KilatBot](https://kilat.host) provides private AI agents shaped to a business. This skill uses its existing owner-scoped MCP interface; installing it does not connect an account or grant access.
+[KilatBot](https://kilatbot.com) provides private AI agents shaped to a business. This skill uses its existing owner-scoped MCP interface; installing it does not connect an account or grant access.
 
 ## 1. Connect safely
 
@@ -46,7 +46,7 @@ bearer_token_env_var = "KILAT_MCP_TOKEN"
 enabled_tools = ["list_templates", "list_apps", "get_app"]
 ```
 
-Both Codex allowlists intentionally permit only inspection. Do not silently expand them. Other clients use different configuration and secret-reference syntax; follow https://kilat.host/docs/mcp#quickstart. Merge configuration rather than replacing other servers. If no compatible MCP client is available, explain the prerequisite rather than inventing a REST API or installing a bridge. After either authentication method, verify `list_apps` succeeds; a configured server or successful sign-in alone does not prove tool access.
+Both Codex allowlists intentionally permit only inspection. Do not silently expand them. Other clients use different configuration and secret-reference syntax; follow https://kilatbot.com/docs/mcp#quickstart. Merge configuration rather than replacing other servers. If no compatible MCP client is available, explain the prerequisite rather than inventing a REST API or installing a bridge. After either authentication method, verify `list_apps` succeeds; a configured server or successful sign-in alone does not prove tool access.
 
 ## 2. Inspect the workspace
 
@@ -84,11 +84,11 @@ Agent tools require an owner's OAuth connection (`mcp:read` or `mcp:manage`) or 
 
 Inspection is the default. For an explicitly requested lifecycle action:
 
-1. Read `get_app` again. Show the exact ID, name, current status, proposed action, interruption risk, and possible usage cost. Do not quote an invented price; consult current billing information at https://kilat.host/docs/billing-and-support. Ask for explicit approval for that action on that service.
+1. Read `get_app` again. Show the exact ID, name, current status, proposed action, interruption risk, and possible usage cost. Do not quote an invented price; consult current billing information at https://kilatbot.com/docs/billing-and-support. Ask for explicit approval for that action on that service.
 2. Require owner-approved OAuth `mcp:manage` access or a separately configured manual **Manage services** token, plus client permission for the named tool. The owner completes consent or supplies credentials privately. Never bypass scope, service entitlement, suspension, or a server refusal. Call only the approved action with `{"app_id": 123}` using the selected integer ID.
 3. Read `get_app` later to check progress. `starting`, `stopping`, and `queued` mean requested, not finished. Report the observed state and any unverified readiness. After timeout or ambiguous failure, inspect state before deciding whether another mutation is safe; do not blindly retry.
 
-Available lifecycle tools are `start_app`, `stop_app`, `restart_app`, and `deploy_app`. Exact availability depends on the service runtime, current state, and entitlement; consult https://kilat.host/docs/mcp and live schemas. `deploy_app` only retries an existing failed agent on a dedicated host. It does not create an agent. Do not use lifecycle tools as a general chat or profile-management API.
+Available lifecycle tools are `start_app`, `stop_app`, `restart_app`, and `deploy_app`. Exact availability depends on the service runtime, current state, and entitlement; consult https://kilatbot.com/docs/mcp and live schemas. `deploy_app` only retries an existing failed agent on a dedicated host. It does not create an agent. Do not use lifecycle tools as a general chat or profile-management API.
 
 ### Create and teach agents
 
